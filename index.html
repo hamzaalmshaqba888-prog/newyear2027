@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0620">
+<title>NEW YEAR 2027 FESTIVAL</title>
+<style>
+:root{--gold:#ffd45a;--gold2:#ffae1f;--violet:#8b45ff;--bg:#0b0620;--glass:rgba(35,18,75,.62);--line:rgba(255,212,90,.35)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{overflow-x:hidden}
+body{font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;color:#fff;background:linear-gradient(180deg,#05020f,var(--bg) 40%,#2a1060) fixed;min-height:100vh;line-height:1.6}
+body.dark{background:#020106}
+body.party{background:linear-gradient(180deg,#14022b,#4a1178 60%,#7a3b00) fixed}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#city{position:fixed;left:0;right:0;bottom:0;height:22vh;pointer-events:none;z-index:0;opacity:.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--glass);border-radius:16px;min-height:48px;padding:8px 18px;font-weight:700;touch-action:manipulation;transition:transform .15s,box-shadow .2s}
+button:active{transform:scale(.95)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid #fff}
+.gold{background:linear-gradient(180deg,#ffe48a,var(--gold2));color:#2b1600;border:0;box-shadow:0 0 22px rgba(255,190,50,.55)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+body.lite .glass{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+header{position:relative;z-index:3;display:flex;gap:8px;align-items:center;justify-content:space-between;max-width:1100px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 12px 6px}
+.brand{font-weight:900;color:var(--gold);direction:ltr;font-size:.9rem;line-height:1.25}
+.icons{display:flex;gap:8px}.icons button{width:48px;padding:0;font-size:1.25rem}
+#topnav{display:none}
+main{position:relative;z-index:2;max-width:1100px;margin:auto;padding:8px 14px calc(100px + env(safe-area-inset-bottom));padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+.page{display:none}.page.active{display:block;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+h1,h2,h3{line-height:1.3}h2{color:var(--gold);text-align:center;margin:10px 0 14px}
+.center{text-align:center}.muted{opacity:.75;font-size:.9rem}
+.hero{text-align:center;padding-top:8px}
+.title{direction:ltr;font-weight:900;font-size:clamp(1.8rem,9vw,3.6rem);background:linear-gradient(180deg,#fff3b0,#ffc533 55%,#c97a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,190,40,.55))}
+.title b{display:block;font-size:clamp(5rem,28vw,11rem);line-height:1.05}
+.slogan{direction:ltr;letter-spacing:1px;font-size:.8rem;color:#e7d9ff;text-shadow:0 0 10px var(--violet)}
+.count{display:grid;grid-template-columns:repeat(4,1fr);max-width:520px;margin:14px auto;padding:12px 4px}
+.count div+div{border-inline-start:1px solid var(--line)}
+.count strong{display:block;font-size:clamp(1.7rem,8vw,2.8rem);color:var(--gold);font-variant-numeric:tabular-nums}
+.count span{font-size:.8rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.big{font-size:1.25rem;padding:12px 36px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gcard{text-align:center;display:flex;flex-direction:column;gap:6px;padding:14px 10px;transform-style:preserve-3d}
+.gcard:active{transform:perspective(600px) rotateX(6deg) scale(.97)}
+.gcard .ico{font-size:3rem;filter:drop-shadow(0 0 12px var(--violet))}
+.gcard h3{font-size:1rem}.gcard p{font-size:.8rem;opacity:.8;flex:1}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.stats .glass{text-align:center;padding:12px}.stats strong{display:block;color:var(--gold);font-size:1.3rem}
+.bar{height:10px;border-radius:9px;background:#0006;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),#fff1a0)}
+.list{display:flex;flex-direction:column;gap:8px;list-style:none}
+.list li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+input,textarea,select{width:100%;background:#130a2e;border:1px solid var(--line);border-radius:14px;padding:12px;min-height:48px;font-size:16px}
+label{display:block;margin:10px 0 4px;font-weight:700}
+.wish{background:linear-gradient(135deg,#ffe9a0,#d99a1c);color:#321c00;border-radius:18px;padding:14px;overflow-wrap:anywhere;box-shadow:0 0 18px #ffbc3355}
+.wish button{background:#3b2200;color:#fff;margin-top:8px}
+.card{border:3px double var(--gold);text-align:center;white-space:pre-line;overflow-wrap:anywhere;background:radial-gradient(circle at top,#4b1d8f,#12072b);margin-top:14px}
+.ach.locked{opacity:.45;filter:grayscale(1)}
+.setting{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.setting button{min-width:90px}
+input[type=range]{padding:0;direction:ltr}
+#bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:4;display:grid;grid-template-columns:repeat(5,1fr);background:#130a2ef2;border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;border-radius:12px;padding:4px 2px;font-size:.75rem;line-height:1.4;min-height:56px}
+nav button i{display:block;font-style:normal;font-size:1.35rem}
+nav button.on{color:var(--gold);background:#ffd45a1f}
+#more{position:fixed;z-index:5;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#1a0d3df8}
+#game{position:fixed;inset:0;z-index:10;background:linear-gradient(180deg,#070318,#24104f);display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ghead h2{margin:0;font-size:1.1rem}
+#gbody{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;max-width:700px;width:100%;margin:auto}
+.hud{display:flex;justify-content:space-around;margin:8px 0;font-weight:800;color:var(--gold)}
+.arena{position:relative;flex:1;min-height:320px;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#0a0522;touch-action:none;user-select:none;-webkit-user-select:none}
+.target{position:absolute;width:64px;height:64px;border-radius:50%;padding:0;border:0;font-size:2rem;background:radial-gradient(circle,#c58bff,#8b45ff55 60%,transparent 72%);animation:pop .25s ease}
+.target.g{background:radial-gradient(circle,#fff3a0,#ffb400aa 60%,transparent 72%)}
+@keyframes pop{from{transform:scale(0)}}
+.balloon{position:absolute;top:0;left:0;border:0;padding:0;min-height:0;border-radius:50% 50% 48% 48%;font-size:.85rem;color:#fff;text-shadow:0 1px 3px #000;transition:none}
+.balloon:active{transform:none}
+.float{position:absolute;pointer-events:none;font-weight:900;color:var(--gold);animation:up .7s forwards}
+@keyframes up{to{transform:translateY(-40px);opacity:0}}
+.cards{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr));margin:auto;width:100%;max-width:440px}
+.mc{aspect-ratio:3/4;perspective:600px;padding:0;background:none;border:0;min-height:0}
+.mc span{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .35s}
+.mc b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2rem;border-radius:12px;border:2px solid var(--line);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mc b:first-child{background:linear-gradient(135deg,#6a2bd9,#2a1060)}
+.mc b:last-child{background:#f3e9ff;transform:rotateY(180deg)}
+.mc.open span{transform:rotateY(180deg)}.mc.done b:last-child{background:#ffe48a}
+.wheelbox{position:relative;width:min(88vw,360px,55vh);margin:10px auto}
+.wheelbox canvas{width:100%;display:block;border-radius:50%;box-shadow:0 0 30px #ffbc3388;transition:transform 4s cubic-bezier(.15,.7,.1,1)}
+.pin{position:absolute;top:-8px;left:50%;transform:translateX(-50%);z-index:1;border:14px solid transparent;border-top:28px solid #ff3355;border-bottom:0}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:auto;width:100%;max-width:420px}
+.box{aspect-ratio:1;background:none;border:0;padding:0;perspective:500px;position:relative;font-size:3rem}
+.box .lid,.box .base{position:absolute;left:8%;right:8%;background:linear-gradient(90deg,#8e1438,#e02f5c,#8e1438);border-radius:6px}
+.box .lid:after,.box .base:after{content:"";position:absolute;top:0;bottom:0;left:43%;width:14%;background:var(--gold)}
+.box .base{bottom:6%;height:52%}
+.box .lid{left:3%;right:3%;bottom:56%;height:18%;z-index:2;transform-origin:50% 0;transition:transform .6s}
+.box .prize{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:.5s .25s;z-index:3}
+.box.open .lid{transform:translateY(-55%) rotateX(110deg)}
+.box.open .prize{opacity:1;transform:translateY(-12%)}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opts button.ok{background:#168a4a}.opts button.no{background:#a82440}
+#toast{position:fixed;z-index:30;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;max-width:420px;margin:auto;text-align:center;background:#2b1160;border:1px solid var(--gold);border-radius:16px;padding:12px;font-weight:700;pointer-events:none}
+#fx{position:fixed;inset:0;z-index:20;pointer-events:none;width:100%;height:100%}
+#banner{position:fixed;inset:0;z-index:25;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:#05020ff2}
+body.cinema header,body.cinema nav,body.cinema .nocine,body.cinema #more{display:none!important}
+#exitCine{display:none;margin-top:16px}body.cinema #exitCine{display:inline-block}
+body.lite *{animation:none!important}
+@media(min-width:800px){
+ #bottomnav,#more{display:none!important}
+ #topnav{display:flex;gap:4px}
+ main{padding-bottom:40px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<svg id="city" preserveAspectRatio="none" viewBox="0 0 600 120" aria-hidden="true"></svg>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header>
+  <div class="brand">⭐ NEW YEAR<br>2027 FESTIVAL</div>
+  <nav id="topnav"></nav>
+  <div class="icons">
+    <button id="muteBtn" aria-label="كتم الصوت">🔊</button>
+    <button id="musicBtn" aria-label="الموسيقى">🎵</button>
+  </div>
+</header>
+
+<main>
+<section class="page active" id="p-home">
+  <div class="hero">
+    <h1 class="title">HAPPY<br>NEW YEAR<b>2027</b></h1>
+    <p class="slogan">A NEW YEAR. A NEW BEGINNING.</p>
+    <div class="glass count" id="count">
+      <div><strong id="cd">00</strong><span>الأيام</span></div>
+      <div><strong id="ch">00</strong><span>الساعات</span></div>
+      <div><strong id="cm">00</strong><span>الدقائق</span></div>
+      <div><strong id="cs">00</strong><span>الثواني</span></div>
+    </div>
+    <p id="countNote">📅 1 يناير 2027 - بتوقيت الأردن</p>
+    <p class="muted" id="clock"></p>
+    <div class="row nocine"><button class="gold big" data-go="games">▶ دخول المهرجان</button></div>
+    <div class="row nocine">
+      <button id="cineBtn">🌙 الوضع السينمائي</button>
+      <button id="musicBtn2">▶ تشغيل الموسيقى</button>
+    </div>
+    <button id="exitCine">✕ خروج من الوضع السينمائي</button>
+  </div>
+  <div class="nocine">
+    <div class="stats" id="homeStats"></div>
+    <h2>🎮 الألعاب المتوفرة</h2>
+    <div class="grid" data-games></div>
+    <h2>🏆 أفضل النتائج</h2>
+    <ul class="list" id="homeTop"></ul>
+    <h2>💌 رسائل التهنئة</h2>
+    <div class="glass center"><p id="homeMsg"></p><div class="row"><button data-go="greet">اصنع بطاقتك</button></div></div>
+  </div>
+</section>
+
+<section class="page" id="p-games">
+  <h2>🎮 مركز الألعاب</h2>
+  <p class="center">نقاطك: <b id="gcPoints"></b> ⭐</p><br>
+  <div class="grid" data-games></div>
+</section>
+
+<section class="page" id="p-board">
+  <h2>🏆 المتصدرون</h2>
+  <p class="center muted">أفضل النتائج المسجلة على هذا الجهاز</p>
+  <label for="playerName">اسمك</label>
+  <input id="playerName" maxlength="20" placeholder="اكتب اسمك">
+  <h2>أفضل 10 جولات</h2><ul class="list" id="topList"></ul>
+  <h2>أعلى نتيجة بكل لعبة</h2><ul class="list" id="bestList"></ul>
+  <h2>📜 سجل النتائج</h2><ul class="list" id="histList"></ul>
+</section>
+
+<section class="page" id="p-wishes">
+  <h2 dir="ltr">MY 2027 WISHES</h2>
+  <div class="glass">
+    <label for="wishText">أمنيتي لعام 2027</label>
+    <textarea id="wishText" rows="3" maxlength="240" placeholder="اكتب أمنيتك..."></textarea>
+    <div class="row"><button class="gold" id="saveWish">✨ حفظ الأمنية</button></div>
+  </div><br>
+  <div class="grid" id="wishList"></div>
+</section>
+
+<section class="page" id="p-greet">
+  <h2>🎁 صانع التهنئة</h2>
+  <div class="glass">
+    <label for="gName">اسم الشخص</label><input id="gName" maxlength="30">
+    <label for="gType">نوع التهنئة</label><select id="gType"></select>
+    <div class="row"><button class="gold" id="makeGreet">إنشاء البطاقة</button></div>
+  </div>
+  <div id="greetOut" hidden>
+    <div class="glass card" id="greetCard"></div>
+    <div class="row"><button id="copyBtn">📋 نسخ</button><button id="shareBtn">📤 مشاركة</button></div>
+  </div>
+</section>
+
+<section class="page" id="p-ach">
+  <h2>🏅 الإنجازات</h2>
+  <div class="stats" id="achStats"></div>
+  <div class="grid" id="achList"></div>
+</section>
+
+<section class="page" id="p-settings">
+  <h2>⚙️ الإعدادات</h2>
+  <div id="setList"></div>
+  <div class="glass"><label for="vol">مستوى الصوت</label><input type="range" id="vol" min="0" max="100"></div><br>
+  <div class="row"><button id="resetBtn">🗑 إعادة تعيين التقدم</button></div>
+</section>
+
+<section class="page" id="p-about">
+  <h2>ℹ️ حول</h2>
+  <div class="glass center">
+    <h3 dir="ltr">NEW YEAR 2027 FESTIVAL</h3>
+    <p dir="ltr">Version 1.0</p>
+    <p>مهرجان رأس سنة تفاعلي فيه ست ألعاب وأمنيات وبطاقات تهنئة.</p>
+    <p class="muted">كل بياناتك محفوظة على جهازك فقط. العداد يعتمد على ساعة جهازك.</p>
+  </div>
+</section>
+</main>
+
+<div class="glass" id="more" hidden></div>
+<nav id="bottomnav"></nav>
+
+<div id="game" hidden role="dialog" aria-modal="true">
+  <div class="ghead"><button id="backBtn">→ رجوع</button><h2 id="gtitle"></h2><button id="restartBtn" aria-label="إعادة اللعبة">↻</button></div>
+  <div id="gbody"></div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="banner" hidden><div><h1 class="title">HAPPY<br>NEW YEAR<b>2027</b></h1><p>🎉 كل عام وأنتم بألف خير 🎉</p><br><button class="gold big" id="closeBanner">نحتفل!</button></div></div>
+<div id="toast" hidden role="status"></div>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const rand = (a, b) => a + Math.random() * (b - a);
+const randInt = n => { try { const a = new Uint32Array(1), lim = Math.floor(4294967296 / n) * n; do crypto.getRandomValues(a); while (a[0] >= lim); return a[0] % n; } catch { return Math.floor(Math.random() * n); } };
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = randInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ===== التخزين ===== */
+const KEY = 'ny2027.v1';
+const TARGET = Date.UTC(2026, 11, 31, 21, 0, 0); // 00:00 بتوقيت الأردن (UTC+3)
+const DAILY = 3;
+const weak = (navigator.hardwareConcurrency || 8) <= 4 || matchMedia('(prefers-reduced-motion: reduce)').matches;
+const defaults = () => ({ name: '', total: 0, rounds: 0, best: {}, history: [], top: [], wishes: [], ach: [], played: [], daily: { day: '', wheel: 0, box: 0 }, celebrated: false,
+  set: { music: false, mute: false, vol: 60, fireworks: true, dark: false, lite: weak } });
+function load() {
+  const d = defaults();
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && typeof s === 'object') {
+      for (const k in d) if (typeof s[k] === typeof d[k] && Array.isArray(s[k]) === Array.isArray(d[k]) && s[k] !== null) d[k] = k === 'set' ? { ...d.set, ...s.set } : s[k];
+    }
+  } catch { /* بيانات تالفة أو التخزين ممنوع */ }
+  return d;
+}
+let state = load(), storageWarned = false;
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch { if (!storageWarned) { storageWarned = true; toast('تعذر الحفظ: التخزين غير متاح بهذا المتصفح'); } }
+}
+let toastTimer;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 2600); }
+
+/* ===== الصوت ===== */
+let ac, master, musicTimer, step = 0;
+function audio() {
+  try {
+    if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.connect(ac.destination); }
+    if (ac.state === 'suspended') ac.resume();
+    master.gain.value = state.set.mute ? 0 : state.set.vol / 100;
+    return ac;
+  } catch { return null; }
+}
+function tone(freq, dur, type = 'sine', gain = .2, delay = 0, to) {
+  if (state.set.mute || !ac) return;
+  const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g).connect(master); o.start(t); o.stop(t + dur);
+}
+const sfx = {
+  click: () => tone(600, .07, 'triangle', .15),
+  win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .3, 'triangle', .2, i * .11)),
+  box: () => [300, 450, 700, 1000].forEach((f, i) => tone(f, .18, 'square', .08, i * .07)),
+  boom: () => { tone(160, .45, 'sawtooth', .18, 0, 35); for (let i = 0; i < 5; i++) tone(rand(900, 2500), .08, 'square', .03, .1 + i * .05); }
+};
+const MELODY = [523, 0, 659, 784, 0, 659, 880, 0, 784, 0, 659, 587, 523, 0, 587, 0, 659, 784, 1047, 0, 880, 784, 659, 0];
+function syncMusic() {
+  clearInterval(musicTimer); musicTimer = null;
+  if (state.set.music && ac && !document.hidden) musicTimer = setInterval(() => {
+    const f = MELODY[step % MELODY.length]; if (f) tone(f, .5, 'sine', .07);
+    if (step % 6 === 0) tone(step % 12 ? 196 : 131, 1.2, 'triangle', .08);
+    step++;
+  }, 280);
+  $('#musicBtn').textContent = state.set.music ? '⏸' : '🎵';
+  $('#musicBtn2').textContent = state.set.music ? '⏸ إيقاف الموسيقى' : '▶ تشغيل الموسيقى';
+  $('#muteBtn').textContent = state.set.mute ? '🔇' : '🔊';
+}
+function toggleMusic() { state.set.music = !state.set.music; if (state.set.music) state.set.mute = false; audio(); save(); syncMusic(); renderSettings(); }
+function toggleMute() { state.set.mute = !state.set.mute; audio(); save(); syncMusic(); renderSettings(); }
+let unlocked = false;
+document.addEventListener('pointerdown', e => {
+  audio();
+  if (!unlocked) { unlocked = true; if (!e.target.closest('#musicBtn,#musicBtn2')) syncMusic(); }
+});
+document.addEventListener('click', e => { if (e.target.closest('button') && !e.target.closest('.target,.balloon,.box')) { audio(); sfx.click(); } });
+document.addEventListener('visibilitychange', () => { if (unlocked) syncMusic(); });
+
+/* ===== المؤثرات ===== */
+const sky = $('#sky'), sctx = sky.getContext('2d'), fx = $('#fx'), fctx = fx.getContext('2d');
+let stars = [], sparks = [], confetti = [], W = 0, H = 0, last = 0, nextRocket = 0;
+function resize() {
+  W = innerWidth; H = innerHeight;
+  const dpr = Math.min(devicePixelRatio || 1, state.set.lite ? 1 : 2);
+  for (const [c, x] of [[sky, sctx], [fx, fctx]]) { c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  stars = Array.from({ length: state.set.lite ? 35 : 110 }, () => ({ x: rand(0, W), y: rand(0, H), r: rand(.4, 1.8), v: rand(3, 12), p: rand(0, 6) }));
+}
+function explode(x = rand(W * .1, W * .9), y = rand(H * .08, H * .45), sound = false) {
+  if (!state.set.fireworks) return;
+  const n = state.set.lite ? 22 : 60, hue = randInt(360);
+  for (let i = 0; i < n && sparks.length < 700; i++) {
+    const a = i / n * Math.PI * 2, v = rand(40, 170);
+    sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rand(.8, 1.6), color: `hsl(${i % 3 ? hue : 45},100%,66%)` });
+  }
+  if (sound) sfx.boom();
+}
+function throwConfetti() {
+  const n = state.set.lite ? 40 : 140;
+  for (let i = 0; i < n; i++) confetti.push({ x: rand(0, W), y: rand(-H * .5, 0), vx: rand(-30, 30), vy: rand(100, 260), a: rand(0, 6), color: `hsl(${randInt(360)},95%,62%)` });
+}
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (state.set.lite && now - last < 33) return;
+  const dt = Math.min((now - last) / 1000, .05); last = now;
+  sctx.clearRect(0, 0, W, H); fctx.clearRect(0, 0, W, H);
+  if (!$('#game').hidden) sparks.length = 0;
+  sctx.fillStyle = '#fff';
+  for (const s of stars) {
+    s.y -= s.v * dt; if (s.y < 0) s.y = H;
+    sctx.globalAlpha = .4 + .6 * Math.abs(Math.sin(now / 700 + s.p));
+    sctx.fillRect(s.x, s.y, s.r, s.r);
+  }
+  const party = document.body.classList.contains('party') || document.body.classList.contains('cinema');
+  if (now > nextRocket && $('#game').hidden) { explode(); nextRocket = now + (party ? 500 : state.set.lite ? 3000 : 1500); }
+  sparks = sparks.filter(p => (p.life -= dt) > 0);
+  for (const p of sparks) {
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 60 * dt; p.vx *= 1 - dt;
+    sctx.globalAlpha = Math.min(1, p.life); sctx.fillStyle = p.color;
+    sctx.beginPath(); sctx.arc(p.x, p.y, 2, 0, 7); sctx.fill();
+  }
+  sctx.globalAlpha = 1;
+  confetti = confetti.filter(c => c.y < H + 20);
+  for (const c of confetti) {
+    c.x += c.vx * dt; c.y += c.vy * dt; c.a += 6 * dt;
+    fctx.fillStyle = c.color; fctx.fillRect(c.x, c.y, 8, 4 + 4 * Math.abs(Math.sin(c.a)));
+  }
+}
+function buildCity() {
+  let out = '';
+  for (let x = 0; x < 600;) {
+    const w = 18 + randInt(24), h = 35 + randInt(80);
+    out += `<rect x="${x}" y="${120 - h}" width="${w}" height="${h}" fill="#150a35"/>`;
+    for (let i = 0; i < 6; i++) out += `<rect x="${x + 3 + randInt(w - 7)}" y="${124 - h + randInt(h - 10)}" width="2" height="3" fill="#ffd45a"/>`;
+    x += w + 2;
+  }
+  $('#city').innerHTML = out;
+}
+
+/* ===== النقاط والإنجازات ===== */
+const GAMES = {
+  hunter: { icon: '🎆', title: 'صائد الألعاب النارية', desc: 'اضغط على الأهداف قبل اختفائها', start: hunterGame },
+  balloon: { icon: '🎈', title: 'انفجار البالونات', desc: 'فرقع أكبر عدد من البالونات', start: balloonGame },
+  memory: { icon: '🧠', title: 'تحدي الذاكرة', desc: 'اعثر على الأزواج المتطابقة', start: memoryGame },
+  wheel: { icon: '🎡', title: 'عجلة الحظ', desc: '3 دورات كل يوم', start: wheelGame },
+  box: { icon: '🎁', title: 'الصندوق الغامض', desc: '3 صناديق كل يوم', start: boxGame },
+  quiz: { icon: '❓', title: 'مسابقة رأس السنة', desc: 'أجب قبل انتهاء الوقت', start: quizGame }
+};
+const LEVELS = [[0, 'NEWBIE'], [500, 'PARTY PLAYER'], [2000, 'GOLDEN PLAYER'], [5000, 'NEW YEAR CHAMPION']];
+const ACHIEVEMENTS = [
+  ['first', '🌟', 'البداية', 'أكمل أول جولة', s => s.rounds >= 1],
+  ['all', '🧭', 'المستكشف', 'العب الألعاب الست', s => s.played.length >= 6],
+  ['ten', '🔥', 'متحمس', 'أكمل 10 جولات', s => s.rounds >= 10],
+  ['p500', '🥉', '500 نقطة', 'اجمع 500 نقطة', s => s.total >= 500],
+  ['p2000', '🥈', '2000 نقطة', 'اجمع 2000 نقطة', s => s.total >= 2000],
+  ['p5000', '🥇', '5000 نقطة', 'اجمع 5000 نقطة', s => s.total >= 5000],
+  ['hunt', '🎯', 'القناص', '250 نقطة بجولة صيد', s => (s.best.hunter || 0) >= 250],
+  ['pop', '🎈', 'المفرقع', '300 نقطة بجولة بالونات', s => (s.best.balloon || 0) >= 300],
+  ['mem', '🧠', 'ذاكرة حديدية', 'أكمل المستوى الصعب', s => s.ach.includes('mem')],
+  ['quiz', '🎓', 'العبقري', 'أجب كل أسئلة المسابقة صح', s => s.ach.includes('quiz')],
+  ['wish', '💜', 'الحالم', 'احفظ أمنية', s => s.wishes.length > 0]
+];
+function checkAchievements() {
+  const fresh = ACHIEVEMENTS.filter(a => !state.ach.includes(a[0]) && a[4](state));
+  fresh.forEach(a => state.ach.push(a[0]));
+  if (fresh.length) { save(); setTimeout(() => toast('🏅 إنجاز جديد: ' + fresh.map(a => a[2]).join('، ')), 600); }
+}
+function unlock(id) { if (!state.ach.includes(id)) { state.ach.push(id); save(); setTimeout(() => toast('🏅 إنجاز جديد: ' + ACHIEVEMENTS.find(a => a[0] === id)[2]), 600); } }
+function record(id, score) {
+  score = Math.max(0, Math.round(score));
+  const item = { g: id, s: score, n: state.name || 'أنا', t: Date.now() };
+  state.total += score; state.rounds++;
+  state.best[id] = Math.max(state.best[id] || 0, score);
+  if (!state.played.includes(id)) state.played.push(id);
+  state.history = [item, ...state.history].slice(0, 30);
+  if (score) state.top = [...state.top, item].sort((a, b) => b.s - a.s).slice(0, 10);
+  save(); checkAchievements(); renderAll();
+}
+const today = () => new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 10);
+function left(kind) { if (state.daily.day !== today()) state.daily = { day: today(), wheel: 0, box: 0 }; return Math.max(0, DAILY - state.daily[kind]); }
+
+/* ===== إدارة شاشة اللعبة ===== */
+let current = null, cleanups = [];
+const body = $('#gbody');
+const later = (fn, ms) => { const id = setTimeout(fn, ms); cleanups.push(() => clearTimeout(id)); return id; };
+const every = (fn, ms) => { const id = setInterval(fn, ms); cleanups.push(() => clearInterval(id)); return id; };
+function stopGame() { cleanups.splice(0).forEach(fn => fn()); body.replaceChildren(); }
+function openGame(id) {
+  stopGame(); current = id;
+  $('#gtitle').textContent = GAMES[id].icon + ' ' + GAMES[id].title;
+  $('#game').hidden = false; document.body.style.overflow = 'hidden';
+  GAMES[id].start();
+}
+function closeGame() { stopGame(); current = null; $('#game').hidden = true; document.body.style.overflow = ''; renderAll(); }
+function hud(...labels) {
+  const spans = labels.map(() => el('span'));
+  body.append(el('div', { className: 'hud' }, ...spans));
+  return (i, text) => spans[i].textContent = text;
+}
+function intro(text, onStart) {
+  body.append(el('div', { className: 'glass center', style: 'margin:auto' }, el('p', { textContent: text }), el('br'),
+    el('button', { className: 'gold big', textContent: '▶ ابدأ', onclick: () => { body.replaceChildren(); onStart(); } })));
+}
+function result(title, lines) {
+  const id = current;
+  body.replaceChildren(el('div', { className: 'glass center', style: 'margin:auto' }, el('h2', { textContent: title }),
+    ...lines.map(t => el('p', { textContent: t })), el('br'),
+    el('div', { className: 'row' }, el('button', { className: 'gold', textContent: '↻ العب مرة ثانية', onclick: () => openGame(id) }),
+      el('button', { textContent: 'مركز الألعاب', onclick: closeGame }))));
+  sfx.win(); throwConfetti();
+}
+function floatText(arena, x, y, text) { const f = el('div', { className: 'float', textContent: text }); f.style.left = x + 'px'; f.style.top = y + 'px'; arena.append(f); later(() => f.remove(), 700); }
+/* مؤقت مشترك يعتمد الوقت الحقيقي */
+function timedRound(id, setup) {
+  let score = 0, over = false;
+  const h = hud(1, 2), arena = el('div', { className: 'arena' });
+  body.append(arena);
+  const end = performance.now() + 30000;
+  const show = () => { h(0, '⭐ ' + score); h(1, '⏱ ' + Math.max(0, Math.ceil((end - performance.now()) / 1000)) + 'ث'); };
+  show();
+  every(() => {
+    show();
+    if (!over && performance.now() >= end) {
+      over = true; cleanups.splice(0).forEach(fn => fn());
+      record(id, score);
+      result('انتهى الوقت!', [`نتيجتك: ${score} نقطة`, `أعلى نتيجة: ${state.best[id]}`]);
+    }
+  }, 100);
+  setup(arena, pts => { if (!over) { score += pts; show(); } });
+}
+
+/* ===== 1. صائد الألعاب النارية ===== */
+function hunterGame() {
+  intro('لديك 30 ثانية. الهدف البنفسجي 10 نقاط والذهبي 30.', () => timedRound('hunter', (arena, add) => {
+    const spawn = () => {
+      const gold = Math.random() < .18;
+      const t = el('button', { className: 'target' + (gold ? ' g' : ''), textContent: gold ? '⭐' : '🎆', ariaLabel: 'هدف' });
+      t.style.left = rand(0, arena.clientWidth - 64) + 'px'; t.style.top = rand(0, arena.clientHeight - 64) + 'px';
+      t.addEventListener('pointerdown', e => {
+        e.preventDefault(); if (!t.isConnected) return;
+        const p = gold ? 30 : 10; t.remove(); add(p); sfx.boom();
+        floatText(arena, t.offsetLeft || parseFloat(t.style.left), parseFloat(t.style.top), '+' + p);
+      });
+      arena.append(t); later(() => t.remove(), gold ? 900 : 1300);
+    };
+    spawn(); every(spawn, 550);
+  }));
+}
+
+/* ===== 2. البالونات ===== */
+function balloonGame() {
+  intro('فرقع البالونات خلال 30 ثانية. الصغير نقاطه أكثر.', () => timedRound('balloon', (arena, add) => {
+    const list = new Set(), colors = ['#ff3b6b', '#ffb400', '#22c55e', '#2f8cff', '#a855f7'];
+    const spawn = () => {
+      if (list.size >= (state.set.lite ? 6 : 10)) return;
+      const size = [52, 68, 84][randInt(3)], pts = size === 52 ? 20 : size === 68 ? 10 : 5;
+      const b = el('button', { className: 'balloon', textContent: pts, ariaLabel: 'بالون' });
+      b.style.cssText = `width:${size}px;height:${size * 1.2}px;background:radial-gradient(circle at 32% 28%,#fff9,${colors[randInt(5)]} 35%)`;
+      const o = { b, x: rand(0, arena.clientWidth - size), y: arena.clientHeight, vx: rand(-45, 45), vy: -rand(60, 130), size };
+      b.addEventListener('pointerdown', e => {
+        e.preventDefault(); if (!list.delete(o)) return;
+        b.remove(); add(pts); tone(900, .1, 'square', .1, 0, 200);
+        floatText(arena, o.x + size / 4, o.y + size / 3, '💥 +' + pts);
+      });
+      b.style.transform = `translate(${o.x}px,${o.y}px)`;
+      list.add(o); arena.append(b);
+    };
+    let raf, prev = performance.now();
+    const move = now => {
+      const dt = Math.min((now - prev) / 1000, .05); prev = now;
+      for (const o of list) {
+        o.x += o.vx * dt; o.y += o.vy * dt;
+        const max = arena.clientWidth - o.size;
+        if (o.x < 0 || o.x > max) { o.vx *= -1; o.x = Math.max(0, Math.min(o.x, max)); }
+        if (o.y < -o.size * 1.3) { list.delete(o); o.b.remove(); continue; }
+        o.b.style.transform = `translate(${o.x}px,${o.y}px)`;
+      }
+      raf = requestAnimationFrame(move);
+    };
+    raf = requestAnimationFrame(move); cleanups.push(() => cancelAnimationFrame(raf));
+    for (let i = 0; i < 3; i++) spawn();
+    every(spawn, 420);
+  }));
+}
+
+/* ===== 3. الذاكرة ===== */
+function memoryGame() {
+  const levels = [['سهل', 6, 100], ['متوسط', 8, 160], ['صعب', 10, 240]];
+  body.append(el('div', { className: 'glass center', style: 'margin:auto' }, el('p', { textContent: 'اختر المستوى' }),
+    el('div', { className: 'row' }, ...levels.map(l => el('button', { className: 'gold', textContent: l[0], onclick: () => play(...l) })))));
+  function play(name, pairs, base) {
+    body.replaceChildren();
+    const h = hud(1, 2, 3);
+    let open = [], found = 0, tries = 0, t0 = 0, busy = false;
+    const secs = () => t0 ? Math.floor((Date.now() - t0) / 1000) : 0;
+    const show = () => { h(0, '⏱ ' + secs() + 'ث'); h(1, 'المحاولات: ' + tries); h(2, `${found}/${pairs}`); };
+    every(show, 500); show();
+    const symbols = shuffle(['🎁', '🎄', '🎅', '❄️', '⛄', '🎆', '🎈', '⭐', '🔔', '🥳', '🕛', '🍬']).slice(0, pairs);
+    const grid = el('div', { className: 'cards' });
+    shuffle([...symbols, ...symbols]).forEach(sym => {
+      const c = el('button', { className: 'mc', ariaLabel: 'بطاقة' }, el('span', {}, el('b', { textContent: '✨' }), el('b', { textContent: sym })));
+      c.onclick = () => {
+        if (busy || c.classList.contains('open')) return;
+        t0 ||= Date.now(); c.classList.add('open'); open.push({ c, sym });
+        if (open.length < 2) return;
+        tries++; busy = true;
+        const [a, b] = open;
+        if (a.sym === b.sym) {
+          a.c.classList.add('done'); b.c.classList.add('done'); found++; open = []; busy = false; tone(880, .2);
+          if (found === pairs) {
+            busy = true; const time = secs();
+            const score = base + Math.max(0, pairs * 8 - time) + Math.max(0, (pairs * 2 - tries) * 5);
+            later(() => { if (pairs === 10) unlock('mem'); record('memory', score); result('فزت! 🎉', [`المستوى: ${name}`, `الوقت: ${time}ث - المحاولات: ${tries}`, `+${score} نقطة`]); }, 600);
+          }
+        } else later(() => { a.c.classList.remove('open'); b.c.classList.remove('open'); open = []; busy = false; }, 800);
+        show();
+      };
+      grid.append(c);
+    });
+    body.append(grid);
+  }
+}
+
+/* ===== 4. عجلة الحظ ===== */
+function wheelGame() {
+  const prizes = [[20, '🎁'], [50, '⭐'], [10, '🎈'], [100, '👑'], [30, '🎄'], [0, '🍀'], [70, '💎'], [40, '🔔']];
+  const h = hud(1, 2), cv = el('canvas', { width: 600, height: 600 }), x = cv.getContext('2d'), n = prizes.length, arc = Math.PI * 2 / n;
+  prizes.forEach(([p, icon], i) => {
+    const a = -Math.PI / 2 + i * arc;
+    x.beginPath(); x.moveTo(300, 300); x.arc(300, 300, 296, a, a + arc); x.fillStyle = ['#d92d5b', '#6d28d9', '#1d6fd6', '#d98a00'][i % 4]; x.fill();
+    x.strokeStyle = '#ffd45a'; x.lineWidth = 6; x.stroke();
+    x.save(); x.translate(300, 300); x.rotate(a + arc / 2 + Math.PI / 2); x.textAlign = 'center'; x.fillStyle = '#fff';
+    x.font = '60px sans-serif'; x.fillText(icon, 0, -205); x.font = 'bold 40px sans-serif'; x.fillText(p, 0, -145); x.restore();
+  });
+  x.beginPath(); x.arc(300, 300, 45, 0, 7); x.fillStyle = '#ffd45a'; x.fill();
+  const msg = el('p', { className: 'center', textContent: 'جرب حظك واربح نقاط!' });
+  const btn = el('button', { className: 'gold big', textContent: '▶ أدر العجلة' });
+  let angle = 0, pending = null;
+  const show = () => { h(0, 'دورات اليوم: ' + left('wheel')); h(1, '⭐ ' + state.total); btn.disabled = pending !== null || !left('wheel'); if (!left('wheel') && pending === null) btn.textContent = 'ارجع بكرا'; };
+  const commit = () => {
+    if (pending === null) return;
+    const [p, icon] = prizes[pending]; pending = null;
+    record('wheel', p); msg.textContent = p ? `${icon} ربحت ${p} نقطة!` : '🍀 حظ أوفر المرة الجاية';
+    if (p) { sfx.win(); throwConfetti(); } show();
+  };
+  btn.onclick = () => {
+    if (pending !== null || !left('wheel')) return;
+    pending = randInt(n); state.daily.wheel++; save();
+    const goal = (360 - (pending + .5) * (360 / n)) % 360;
+    angle += 1800 + ((goal - angle % 360) + 360) % 360;
+    cv.style.transform = `rotate(${angle}deg)`; msg.textContent = '...'; show();
+    for (let i = 0, t = 0; i < 24; i++) { t += 70 + i * 6; later(() => tone(1200, .03, 'square', .06), t); }
+    later(commit, 4100);
+  };
+  body.append(el('div', { className: 'wheelbox' }, el('div', { className: 'pin' }), cv), el('div', { className: 'row' }, btn), msg);
+  cleanups.push(commit); // الخروج أثناء الدوران لا يضيع الجائزة
+  show();
+}
+
+/* ===== 5. الصندوق الغامض ===== */
+function boxGame() {
+  const prizes = [[10, '🎈', 'بداية لطيفة!'], [25, '🎄', 'عام أخضر ومزهر!'], [50, '⭐', 'نجمك ساطع في 2027!'], [80, '💎', 'كنز ثمين!'], [150, '👑', 'الجائزة الكبرى!'], [0, '💌', 'رسالتك: القادم أجمل بإذن الله']];
+  const h = hud(1), msg = el('p', { className: 'center', textContent: 'اختر صندوقاً واحداً' });
+  const grid = el('div', { className: 'boxes' });
+  const again = el('button', { className: 'gold', textContent: '↻ صندوق جديد', hidden: true, onclick: () => openGame('box') });
+  let chosen = false;
+  const show = () => h(0, 'محاولات اليوم: ' + left('box'));
+  show();
+  if (!left('box')) msg.textContent = 'خلصت محاولات اليوم، ارجع بكرا 🎁';
+  for (let i = 0; i < 6; i++) {
+    const prize = el('span', { className: 'prize' });
+    const b = el('button', { className: 'box', ariaLabel: 'صندوق ' + (i + 1), disabled: !left('box') },
+      el('span', { className: 'base' }), el('span', { className: 'lid' }), prize);
+    b.onclick = () => {
+      if (chosen || !left('box')) return;
+      chosen = true; state.daily.box++;
+      const r = Math.random(), k = r < .25 ? 0 : r < .5 ? 1 : r < .7 ? 2 : r < .82 ? 3 : r < .87 ? 4 : 5;
+      const [p, icon, text] = prizes[k];
+      prize.textContent = icon; b.classList.add('open'); sfx.box();
+      [...grid.children].forEach(c => c.disabled = true); b.disabled = false; show();
+      record('box', p);
+      later(() => { msg.textContent = text + (p ? ` +${p} نقطة` : ''); throwConfetti(); again.hidden = !left('box'); }, 700);
+    };
+    grid.append(b);
+  }
+  body.append(grid, msg, el('div', { className: 'row' }, again));
+}
+
+/* ===== 6. المسابقة (الإجابة الصحيحة أولاً ثم تُخلط) ===== */
+const QUESTIONS = [
+  ['أي دولة من أوائل الدول التي تستقبل العام الجديد؟', 'كيريباتي', 'البرازيل', 'كندا', 'المغرب'],
+  ['في أي دولة يأكلون 12 حبة عنب مع دقات منتصف الليل؟', 'إسبانيا', 'السويد', 'الصين', 'كندا'],
+  ['أين تنزل الكرة الشهيرة ليلة رأس السنة؟', 'تايمز سكوير', 'برج إيفل', 'ساعة بيغ بن', 'برج خليفة'],
+  ['بأي يوم يبدأ عام 2027؟', 'الجمعة', 'الخميس', 'السبت', 'الأحد'],
+  ['كم يوماً في عام 2027؟', '365', '366', '364', '360'],
+  ['أين اختُرع البارود الذي قامت عليه الألعاب النارية؟', 'الصين', 'الهند', 'اليونان', 'إيطاليا'],
+  ['كم مرة تُقرع أجراس المعابد في اليابان ليلة رأس السنة؟', '108', '12', '100', '7'],
+  ['أي مدينة تشتهر بألعابها النارية فوق جسر الميناء؟', 'سيدني', 'روما', 'القاهرة', 'موسكو'],
+  ['ما اسم احتفال رأس السنة في اسكتلندا؟', 'هوغماني', 'كرنفال', 'ديوالي', 'هانامي'],
+  ['ما التقويم المعتمد دولياً اليوم؟', 'الغريغوري', 'اليولياني', 'الصيني', 'الفارسي'],
+  ['في أي دولة يكسرون الأطباق عند أبواب الأصدقاء ليلة رأس السنة؟', 'الدنمارك', 'اليابان', 'المكسيك', 'الهند'],
+  ['ما اللون الذي يشتهر البرازيليون بارتدائه ليلة رأس السنة؟', 'الأبيض', 'الأسود', 'البني', 'الرمادي'],
+  ['كم ثانية في الدقيقة الأخيرة المعتادة من العام؟', '60', '59', '100', '30'],
+  ['ما الشهر الأول في التقويم الميلادي؟', 'كانون الثاني', 'كانون الأول', 'آذار', 'تشرين الأول']
+];
+function quizGame() {
+  intro('8 أسئلة، ولكل سؤال 15 ثانية.', () => {
+    const qs = shuffle([...QUESTIONS]).slice(0, 8);
+    let i = 0, score = 0, right = 0;
+    const next = () => {
+      cleanups.splice(0).forEach(fn => fn()); body.replaceChildren();
+      if (i === qs.length) { if (right === qs.length) unlock('quiz'); record('quiz', score); return result('انتهت المسابقة', [`إجابات صحيحة: ${right} من ${qs.length}`, `+${score} نقطة`]); }
+      const [q, correct, ...wrong] = qs[i], h = hud(1, 2, 3), end = Date.now() + 15000;
+      let done = false;
+      const secs = () => Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      h(0, `سؤال ${i + 1}/${qs.length}`); h(1, '⏱ 15'); h(2, '⭐ ' + score);
+      const opts = el('div', { className: 'opts' }), nextBtn = el('button', { className: 'gold', textContent: 'التالي ←', hidden: true, onclick: () => { i++; next(); } });
+      const answer = btn => {
+        if (done) return; done = true;
+        [...opts.children].forEach(b => { b.disabled = true; if (b.textContent === correct) { b.classList.add('ok'); b.style.opacity = 1; } });
+        if (btn && btn.textContent === correct) { right++; score += 20 + secs(); sfx.win(); }
+        else { if (btn) { btn.classList.add('no'); btn.style.opacity = 1; } tone(150, .3, 'sawtooth', .12); }
+        h(2, '⭐ ' + score); nextBtn.hidden = false;
+      };
+      shuffle([correct, ...wrong]).forEach(t => opts.append(el('button', { textContent: t, onclick: e => answer(e.currentTarget) })));
+      every(() => { if (!done) { h(1, '⏱ ' + secs()); if (!secs()) answer(null); } }, 200);
+      body.append(el('div', { className: 'glass center' }, el('h3', { textContent: q })), opts, el('div', { className: 'row' }, nextBtn));
+    };
+    next();
+  });
+}
+
+/* ===== العرض ===== */
+const NAV = [['home', '🏠', 'الرئيسية'], ['games', '🎮', 'الألعاب'], ['board', '🏆', 'المتصدرون'], ['wishes', '💜', 'أمنياتي'], ['greet', '🎁', 'التهنئة'], ['ach', '🏅', 'الإنجازات'], ['settings', '⚙️', 'الإعدادات'], ['about', 'ℹ️', 'حول']];
+const navBtn = ([id, i, t]) => { const b = el('button', {}, el('i', { textContent: i }), t); b.dataset.go = id; return b; };
+function go(id) {
+  $$('.page').forEach(p => p.classList.toggle('active', p.id === 'p-' + id));
+  $$('nav [data-go],#more [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === id));
+  const more = $('#moreBtn'); more.classList.toggle('on', NAV.slice(4).some(n => n[0] === id));
+  $('#more').hidden = true; renderAll(); scrollTo(0, 0);
+}
+function fillList(node, items, empty) { node.replaceChildren(...(items.length ? items.map(([a, b]) => el('li', {}, el('span', { textContent: a }), el('b', { textContent: b }))) : [el('li', { textContent: empty })])); }
+const stat = (label, value, extra) => { const d = el('div', { className: 'glass' }, label, el('strong', { textContent: value })); if (extra) d.append(extra); return d; };
+function renderAll() {
+  let lv = 0; LEVELS.forEach((l, i) => { if (state.total >= l[0]) lv = i; });
+  const nxt = LEVELS[lv + 1], pct = nxt ? (state.total - LEVELS[lv][0]) / (nxt[0] - LEVELS[lv][0]) * 100 : 100;
+  const best = Math.max(0, ...Object.values(state.best));
+  const stats = () => { const bar = el('div', { className: 'bar' }, el('i')); bar.firstChild.style.width = pct + '%';
+    return [stat('مجموع النقاط', state.total + ' ⭐'), stat('أعلى نتيجة', best), stat('مستواك', LEVELS[lv][1], bar), stat('جولات مكتملة', state.rounds)]; };
+  $('#homeStats').replaceChildren(...stats()); $('#achStats').replaceChildren(...stats());
+  $('#gcPoints').textContent = state.total;
+  const row = r => [`${GAMES[r.g]?.icon || ''} ${r.n} - ${GAMES[r.g]?.title || ''}`, r.s];
+  fillList($('#homeTop'), state.top.slice(0, 3).map(row), 'ما في نتائج بعد. ابدأ أول لعبة!');
+  fillList($('#topList'), state.top.map(row), 'ما في نتائج بعد');
+  fillList($('#bestList'), Object.entries(GAMES).map(([id, g]) => [g.icon + ' ' + g.title, state.best[id] ?? '—']), '');
+  fillList($('#histList'), state.history.map(r => [row(r)[0] + ' • ' + new Date(r.t).toLocaleDateString('ar-JO'), r.s]), 'السجل فارغ');
+  $('#achList').replaceChildren(...ACHIEVEMENTS.map(a => el('div', { className: 'glass gcard ach' + (state.ach.includes(a[0]) ? '' : ' locked') },
+    el('div', { className: 'ico', textContent: a[1] }), el('h3', { textContent: a[2] }), el('p', { textContent: a[3] }))));
+  $('#wishList').replaceChildren(...state.wishes.map(w => el('div', { className: 'wish' }, el('p', { textContent: '✨ ' + w.text }),
+    el('button', { textContent: '🗑 حذف', onclick: () => { state.wishes = state.wishes.filter(x => x.id !== w.id); save(); renderAll(); } }))));
+}
+function applySettings() {
+  const s = state.set;
+  document.body.classList.toggle('lite', s.lite); document.body.classList.toggle('dark', s.dark);
+  if (!s.fireworks) sparks.length = 0;
+  resize(); syncMusic(); renderSettings();
+}
+function renderSettings() {
+  const items = [['music', '🎵 الموسيقى'], ['mute', '🔇 كتم كل الأصوات'], ['fireworks', '🎆 الألعاب النارية'], ['dark', '🌑 الوضع الداكن'], ['lite', '🐢 تقليل المؤثرات']];
+  $('#setList').replaceChildren(...items.map(([k, label]) => el('div', { className: 'glass setting' }, el('span', { textContent: label }),
+    el('button', { className: state.set[k] ? 'gold' : '', textContent: state.set[k] ? 'مفعّل' : 'متوقف', ariaPressed: String(state.set[k]),
+      onclick: () => { if (k === 'music') return toggleMusic(); if (k === 'mute') return toggleMute(); state.set[k] = !state.set[k]; save(); applySettings(); } }))));
+  $('#vol').value = state.set.vol;
+}
+
+/* ===== العداد ===== */
+function celebrate() {
+  state.celebrated = true; save();
+  $('#banner').hidden = false; throwConfetti(); audio(); sfx.win();
+  for (let i = 0; i < 14; i++) setTimeout(() => { explode(undefined, undefined, true); if (i % 4 === 0) throwConfetti(); }, i * 350);
+}
+function tick() {
+  const now = Date.now(), diff = Math.max(0, TARGET - now), s = Math.ceil(diff / 1000);
+  const two = n => String(n).padStart(2, '0');
+  $('#cd').textContent = two(Math.floor(s / 86400)); $('#ch').textContent = two(Math.floor(s / 3600) % 24);
+  $('#cm').textContent = two(Math.floor(s / 60) % 60); $('#cs').textContent = two(s % 60);
+  try { $('#clock').textContent = 'الآن في الأردن: ' + new Intl.DateTimeFormat('ar-JO-u-nu-latn', { timeZone: 'Asia/Amman', dateStyle: 'full', timeStyle: 'medium' }).format(now); }
+  catch { $('#clock').textContent = new Date(now).toLocaleString(); }
+  if (!diff) {
+    document.body.classList.add('party'); $('#countNote').textContent = '🎉 HAPPY NEW YEAR 2027 🎉';
+    if (!state.celebrated) celebrate();
+  }
+}
+
+/* ===== التهنئة ===== */
+const GREETS = {
+  'رسمية': n => `حضرة ${n} المحترم،\nبمناسبة حلول العام الجديد 2027، أتقدم إليكم بأطيب التمنيات بالصحة والتوفيق والنجاح.\nكل عام وأنتم بخير.`,
+  'للعائلة': n => `${n} الغالي،\nأحلى ما في كل سنة إنك فيها. الله يجعل 2027 سنة صحة وراحة ولمّة حلوة.\nكل عام وأنت بخير ❤️`,
+  'للأصدقاء': n => `يا ${n}! 🎉\nسنة جديدة وضحكات جديدة ومغامرات أكثر. يارب 2027 تكون سنتك!`,
+  'للزملاء': n => `${n}،\nكل عام وأنت بخير. أتمنى لك في 2027 إنجازات كبيرة وأياماً مريحة وموفقة.`,
+  'مضحكة': n => `${n}، 😄\nقرار السنة الجديدة: الرياضة والنوم بدري... مثل قرار السنة الماضية بالضبط!\nكل عام وأنت بخير 🎊`,
+  'للحبيب': n => `${n} 💜\nمع أول دقيقة في 2027، أمنيتي إنها تجمعنا على الخير والفرح.`
+};
+let greetText = '';
+function copyText(t) {
+  const fallback = () => { const a = el('textarea', { value: t }); document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch { } a.remove(); toast(ok ? 'تم النسخ ✅' : 'تعذر النسخ، حدد النص يدوياً'); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast('تم النسخ ✅'), fallback); else fallback();
+}
+
+/* ===== التشغيل ===== */
+function init() {
+  $('#topnav').append(...NAV.map(navBtn));
+  const moreBtn = el('button', { id: 'moreBtn', onclick: () => $('#more').hidden = !$('#more').hidden }, el('i', { textContent: '☰' }), 'المزيد');
+  $('#bottomnav').append(...NAV.slice(0, 4).map(navBtn), moreBtn);
+  $('#more').append(...NAV.slice(4).map(([id, i, t]) => { const b = el('button', { textContent: i + ' ' + t }); b.dataset.go = id; return b; }));
+  $$('[data-games]').forEach(grid => grid.append(...Object.entries(GAMES).map(([id, g]) => el('div', { className: 'glass gcard' },
+    el('div', { className: 'ico', textContent: g.icon }), el('h3', { textContent: g.title }), el('p', { textContent: g.desc }),
+    el('button', { className: 'gold', textContent: '▶ ابدأ اللعبة', onclick: () => openGame(id) })))));
+  document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+  $('#backBtn').onclick = closeGame;
+  $('#restartBtn').onclick = () => current && openGame(current);
+  $('#musicBtn').onclick = $('#musicBtn2').onclick = toggleMusic;
+  $('#muteBtn').onclick = toggleMute;
+  $('#vol').oninput = e => { state.set.vol = +e.target.value; audio(); save(); };
+  $('#cineBtn').onclick = () => { document.body.classList.add('cinema'); document.documentElement.requestFullscreen?.().catch(() => { }); };
+  const exitCinema = () => { document.body.classList.remove('cinema'); if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); };
+  $('#exitCine').onclick = exitCinema;
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) document.body.classList.remove('cinema'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (current) closeGame(); else exitCinema(); } });
+  $('#closeBanner').onclick = () => $('#banner').hidden = true;
+  $('#playerName').value = state.name;
+  $('#playerName').onchange = e => { state.name = e.target.value.trim(); save(); toast('تم حفظ الاسم'); };
+  $('#saveWish').onclick = () => {
+    const text = $('#wishText').value.trim();
+    if (!text) return toast('اكتب أمنيتك أولاً');
+    if (state.wishes.length >= 50) return toast('وصلت للحد: 50 أمنية');
+    state.wishes.unshift({ id: Date.now(), text }); $('#wishText').value = ''; save(); checkAchievements(); renderAll(); toast('انحفظت أمنيتك ✨');
+  };
+  $('#gType').append(...Object.keys(GREETS).map(k => el('option', { textContent: k })));
+  $('#makeGreet').onclick = () => {
+    const name = $('#gName').value.trim();
+    if (!name) return toast('اكتب اسم الشخص أولاً');
+    greetText = GREETS[$('#gType').value](name) + (state.name ? `\n\nمن: ${state.name}` : '');
+    $('#greetCard').textContent = '🎆 HAPPY NEW YEAR 2027 🎆\n\n' + greetText; $('#greetOut').hidden = false;
+  };
+  $('#copyBtn').onclick = () => copyText(greetText);
+  $('#shareBtn').onclick = async () => {
+    if (!navigator.share) { toast('المشاركة غير مدعومة هنا، سننسخ النص'); return setTimeout(() => copyText(greetText), 900); }
+    try { await navigator.share({ title: 'Happy New Year 2027', text: greetText }); }
+    catch (err) { if (err.name !== 'AbortError') copyText(greetText); }
+  };
+  $('#resetBtn').onclick = () => {
+    if (!confirm('متأكد؟ سيتم حذف النقاط والنتائج والإنجازات. الأمنيات والإعدادات تبقى.')) return;
+    const { wishes, set, name, celebrated, daily } = state;
+    state = { ...defaults(), wishes, set, name, celebrated, daily }; save(); renderAll(); toast('تمت إعادة التعيين');
+  };
+  const msgs = ['كل عام وأنتم بألف خير 🎉', 'عام جديد، بداية جديدة ✨', 'الله يجعلها سنة خير وسلام 🕊️', 'أحلام 2027 تبدأ الليلة 💜'];
+  let m = 0; $('#homeMsg').textContent = msgs[0]; setInterval(() => $('#homeMsg').textContent = msgs[++m % msgs.length], 4000);
+  addEventListener('resize', resize);
+  buildCity(); applySettings(); checkAchievements(); go('home'); tick(); setInterval(tick, 250);
+  requestAnimationFrame(frame);
+}
+init();
+</script>
+</body>
+</html>
